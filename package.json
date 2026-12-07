@@ -1,0 +1,34 @@
+{
+  "name": "devops-product-catalog",
+  "version": "1.0.0",
+  "description": "Projekt zaliczeniowy z przedmiotu Cykl życia i narzędzia DevOps.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dev": "tsc && node dist/server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KacperNiewiadomski/devops-product-catalog.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/KacperNiewiadomski/devops-product-catalog/issues"
+  },
+  "homepage": "https://github.com/KacperNiewiadomski/devops-product-catalog#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}
