@@ -17,7 +17,7 @@ test('Home page should contain title and products link', () => {
 test('Products page should contain all products', () => {
     const html = renderProducts();
 
-    assert.ok(html.includes('Tablet'));
+    assert.ok(html.includes('Laptop'));
     assert.ok(html.includes('Monitor'));
     assert.ok(html.includes('Klawiatura'));
 });
