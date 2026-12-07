@@ -2,7 +2,7 @@
   "name": "devops-product-catalog",
   "version": "1.0.0",
   "description": "Projekt zaliczeniowy z przedmiotu Cykl życia i narzędzia DevOps.",
-  "main": "index.js",
+  "main": "dist/functions.js",
   "scripts": {
     "test": "node --test tests/*.test.js",
     "build": "tsc",
@@ -22,6 +22,7 @@
   },
   "homepage": "https://github.com/KacperNiewiadomski/devops-product-catalog#readme",
   "dependencies": {
+    "@azure/functions": "^4.17.1",
     "express": "^5.3.0"
   },
   "devDependencies": {
