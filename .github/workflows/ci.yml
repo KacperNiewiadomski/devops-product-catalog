@@ -1,0 +1,61 @@
+
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build and test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build application
+        run: npm run build
+
+      - name: Run unit tests
+        run: |
+          mkdir -p reports
+          node --test \
+            --test-reporter=spec \
+            --test-reporter=junit \
+            --test-reporter-destination=stdout \
+            --test-reporter-destination=reports/junit.xml \
+            tests/*.test.js
+
+      - name: Generate test report
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p reports
+          node --test \
+            --test-reporter=junit \
+            --test-reporter-destination=reports/junit.xml \
+            tests/*.test.js
+
+      - name: Upload test report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-report
+          path: reports/junit.xml
+          retention-days: 30
