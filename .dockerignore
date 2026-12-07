@@ -1,0 +1,13 @@
+node_modules
+dist
+.git
+.github
+.gitignore
+.env
+.env.*
+reports
+coverage
+tests
+.idea
+.DS_Store
+README.md
